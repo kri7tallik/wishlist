@@ -4,109 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вішліст</title>
-<meta name="description" content="Вішліст: ціни, магазини та доставка.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b3cff'/%3E%3Cpath d='M14 28h36v24H14zM10 20h44v8H10zM32 20v32' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<meta name="description" content="Вішліст">
+<meta name="theme-color" content="#2c3020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c3020'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f4ecdf'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --blue:#1b3cff;--pink:#ff4f9a;--lime:#c8ff3d;
- --bg:#1b3cff;--ink:#fff;--card:#fff;--cink:#0d1033;--mute:#5b6185;--line:#e6e8f5;--soft:#f1f3ff;
+ --cream:#f4ecdf;--paper:#fbf6ee;--olive:#2c3020;--olive2:#4a5134;--sage:#8d9a72;--clay:#b8734f;--ink:#26291b;--mute:#7a7a66;--line:#e2d7c4;
 }
-@media (prefers-color-scheme:dark){:root{--bg:#070b26;--card:#111845;--cink:#eef0ff;--mute:#9aa2d6;--line:#232b66;--soft:#19215a}}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
 
-/* background blobs */
-.glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.glow i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:float 18s ease-in-out infinite alternate}
-.glow i:nth-child(1){width:46vmax;height:46vmax;background:var(--pink);top:-18vmax;right:-14vmax}
-.glow i:nth-child(2){width:38vmax;height:38vmax;background:#00d1ff;bottom:-16vmax;left:-12vmax;animation-delay:-6s;opacity:.4}
-@keyframes float{to{transform:translate(-6vmax,5vmax) scale(1.08)}}
+/* top bar */
+.bar{background:var(--olive);color:var(--cream)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;letter-spacing:.01em}
+.logo i{color:var(--sage);font-style:italic}
+.langs{position:relative;display:flex;border:1px solid rgba(244,236,223,.25);border-radius:999px;padding:3px}
+.langs .pill{position:absolute;top:3px;bottom:3px;left:3px;width:50px;border-radius:999px;background:var(--cream);transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.langs button{position:relative;z-index:1;border:0;background:none;color:var(--cream);width:50px;height:38px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.06em;transition:color .35s}
+.langs button[aria-pressed=true]{color:var(--olive)}
 
-header,main,footer{position:relative;z-index:1}
+/* hero */
+.hero{background:var(--olive);color:var(--cream);padding:56px 0 120px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-60px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(141,154,114,.35);box-shadow:0 0 0 60px rgba(141,154,114,.06),0 0 0 120px rgba(141,154,114,.04)}
+.hero h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(64px,13vw,150px);line-height:.88;letter-spacing:-.02em;position:relative;z-index:1}
+.hero h1 em{color:var(--sage)}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;position:relative;z-index:1}
+.facts div{border-top:1px solid rgba(244,236,223,.3);padding-top:10px;min-width:120px}
+.facts small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);font-weight:700}
+.facts b{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;line-height:1.2}
 
-/* header */
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.02em}
-.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--lime);color:#0d1033;font-size:18px}
-.langs{position:relative;display:flex;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:4px}
-.langs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:56px;border-radius:999px;background:#fff;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.langs button{position:relative;z-index:1;border:0;background:none;color:#fff;width:56px;height:40px;border-radius:999px;font-weight:800;font-size:14px;transition:color .25s}
-.langs button[aria-pressed=true]{color:#0d1033}
+/* list */
+main.wrap{margin-top:-72px;position:relative;z-index:2;padding-bottom:70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.card{background:var(--paper);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(44,48,32,.45);
+ opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.card.in{opacity:1;transform:none}
+.card.in:hover{transform:translateY(-8px);box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(44,48,32,.55)}
+.pic{display:block;position:relative;aspect-ratio:4/4.2;background:#efe6d6;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.92)}
+.card:hover .pic img{transform:scale(1.06);filter:saturate(1.05)}
+.pic.fail::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:var(--sage)}
+.num{position:absolute;left:16px;top:14px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;color:var(--olive);background:rgba(251,246,238,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
+.shop{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);font-weight:700}
+.card h2{margin:4px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:27px;line-height:1.08}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.pill2{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;background:var(--cream);font-size:13px;font-weight:600;color:var(--olive2)}
+.pill2 svg{width:15px;height:15px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.price{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;font-weight:600;line-height:1;color:var(--olive)}
 
-.hero{padding:26px 0 30px}
-.hero h1{margin:0;font-weight:900;font-size:clamp(48px,11vw,112px);line-height:.92;letter-spacing:-.045em}
-.hero h1 span{display:inline-block;background:var(--lime);color:#0d1033;padding:0 .14em;border-radius:.16em;transform:rotate(-2deg)}
-.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.meta div{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:10px 14px;font-weight:600;font-size:14px}
-.meta strong{font-weight:900}
-
-.bar{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 18px}
-.chip{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;height:44px;padding:0 18px;font-weight:700;transition:background .2s,color .2s,border-color .2s,transform .15s}
-.chip:hover{border-color:#fff}
-.chip:active{transform:scale(.95)}
-.chip[aria-pressed=true]{background:#fff;color:#0d1033;border-color:#fff}
-
-/* grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:18px;padding-bottom:56px}
-.card{background:var(--card);color:var(--cink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;
- opacity:0;transform:translateY(24px);animation:in .6s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-@keyframes in{to{opacity:1;transform:none}}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -18px rgba(0,0,0,.45)}
-.pic{position:relative;aspect-ratio:1/1;background:var(--soft);overflow:hidden;display:block}
-.pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.card:hover .pic img{transform:scale(1.07)}
-.pic.fail::after{content:"🎁";position:absolute;inset:0;display:grid;place-items:center;font-size:64px}
-.tag{position:absolute;left:12px;top:12px;background:rgba(13,16,51,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px}
-.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
-.card h3{margin:0;font-size:17px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
-.price{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1}
-.price small{font-size:13px;color:var(--mute);font-weight:600;letter-spacing:0;margin-left:4px}
-.info{display:grid;gap:8px;font-size:14px;margin:0}
-.info div{background:var(--soft);border-radius:14px;padding:10px 12px}
-.info dt{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:2px}
-.info dd{margin:0;font-weight:500}
-.info .date dd{font-weight:800}
-.acts{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-top:auto}
-
-/* buttons */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:16px;font-weight:800;text-decoration:none;border:0;
- background:var(--blue);color:#fff;transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .25s,background .25s}
-.btn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px var(--blue)}
-.btn:hover::before{left:130%}
+/* button: fill sweep + arrow */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 20px 0 22px;border-radius:999px;border:1.5px solid var(--olive);color:var(--olive);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.02em;transition:color .45s cubic-bezier(.65,0,.35,1),transform .2s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--olive);border-radius:inherit;transform:translateY(101%);transition:transform .45s cubic-bezier(.65,0,.35,1);z-index:-1}
+.btn:hover{color:var(--cream)}
+.btn:hover::before{transform:none}
 .btn:active{transform:scale(.96)}
-.btn svg{width:18px;height:18px;transition:transform .25s}
-.btn:hover svg{transform:translate(3px,-3px)}
-.copy{background:var(--soft);color:var(--cink);padding:0}
-.copy:hover{box-shadow:none;background:var(--line)}
-.copy:hover svg{transform:none}
-.copy.done{background:var(--lime);color:#0d1033}
-.copy.done svg{animation:pop .4s}
-@keyframes pop{50%{transform:scale(1.35)}}
-@media (prefers-color-scheme:dark){.btn{background:var(--lime);color:#0d1033}.btn:hover{box-shadow:0 12px 24px -10px var(--lime)}.copy{background:var(--soft);color:var(--cink)}}
+.btn .ar{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--olive);color:var(--cream);transition:background .45s,color .45s,transform .45s cubic-bezier(.65,0,.35,1)}
+.btn:hover .ar{background:var(--clay);transform:rotate(-45deg)}
+.btn .ar svg{width:14px;height:14px}
 
-footer{padding:0 0 40px;font-size:13px;opacity:.75}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-.toast{position:fixed;z-index:5;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 40px));opacity:0;background:#0d1033;color:#fff;font-weight:700;padding:13px 18px;border-radius:14px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s;max-width:calc(100% - 32px)}
-.toast.on{transform:translate(-50%,0);opacity:1}
-
+@media (max-width:600px){.hero{padding:40px 0 104px}.facts{gap:18px}.body{padding:20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"><i></i><i></i></div>
 
-<header class="wrap">
- <div class="top">
-  <div class="logo"><b>✦</b>wishlist</div>
+<div class="bar">
+ <div class="wrap">
+  <div class="logo">wish<i>list</i></div>
   <div class="langs" role="group" aria-label="Language">
    <span class="pill" id="pill"></span>
    <button data-l="uk" aria-pressed="true">UA</button>
@@ -114,113 +93,80 @@ footer{padding:0 0 40px;font-size:13px;opacity:.75}
    <button data-l="ru" aria-pressed="false">RU</button>
   </div>
  </div>
- <div class="hero">
-  <h1 id="h1">Віш<span>ліст</span></h1>
-  <div class="meta">
-   <div><strong id="cnt">4</strong> <span data-t="items">речі</span></div>
-   <div><span data-t="from">від</span> <strong id="min">–</strong> <span data-t="to">до</span> <strong id="max">–</strong></div>
-   <div data-t="checked">Ціни та доставка перевірені 20.12.2026</div>
+</div>
+
+<section class="hero">
+ <div class="wrap">
+  <h1 id="h1">Віш<em>ліст</em></h1>
+  <div class="facts">
+   <div><small data-t="fItems">Позицій</small><b id="cnt">3</b></div>
+   <div><small data-t="fSize">Розмір</small><b>M</b></div>
+   <div><small data-t="fDel">Доставка</small><b data-t="days">1–3 дні</b></div>
   </div>
  </div>
- <div class="bar" role="group">
-  <button class="chip" data-s="def" aria-pressed="true" data-t="sDef">Усі</button>
-  <button class="chip" data-s="asc" aria-pressed="false" data-t="sAsc">Дешевші ↑</button>
-  <button class="chip" data-s="desc" aria-pressed="false" data-t="sDesc">Дорожчі ↓</button>
- </div>
-</header>
+</section>
 
 <main class="wrap"><div class="grid" id="grid"></div></main>
-<footer class="wrap" data-t="foot">Ціни та терміни можуть змінитись — перевіряй на сайті магазину.</footer>
-<div class="toast" id="toast" role="status"></div>
+
+<footer><div class="wrap"><span data-t="note">Ціни актуальні на 20.12.2026</span><span>✦</span></div></footer>
 
 <script>
 {
 const T={
- uk:{h1:["Віш","ліст"],items:"речі",from:"від",to:"до",checked:"Ціни та доставка перевірені 20.12.2026",sDef:"Усі",sAsc:"Дешевші ↑",sDesc:"Дорожчі ↓",foot:"Ціни та терміни можуть змінитись — перевіряй на сайті магазину.",date:"Доставка",cost:"Вартість доставки",note:"Деталі",go:"Купити",ship:"+ доставка",copy:"Скопіювати посилання",copied:"Посилання скопійовано",fail:"Не вдалося скопіювати"},
- en:{h1:["Wish","list"],items:"items",from:"from",to:"to",checked:"Prices and delivery checked 20.12.2026",sDef:"All",sAsc:"Cheapest ↑",sDesc:"Priciest ↓",foot:"Prices and delivery times may change — check the store page.",date:"Delivery",cost:"Shipping cost",note:"Details",go:"Buy",ship:"+ shipping",copy:"Copy link",copied:"Link copied",fail:"Couldn't copy"},
- ru:{h1:["Виш","лист"],items:"вещи",from:"от",to:"до",checked:"Цены и доставка проверены 20.12.2026",sDef:"Все",sAsc:"Дешевле ↑",sDesc:"Дороже ↓",foot:"Цены и сроки могут измениться — проверяй на сайте магазина.",date:"Доставка",cost:"Стоимость доставки",note:"Детали",go:"Купить",ship:"+ доставка",copy:"Скопировать ссылку",copied:"Ссылка скопирована",fail:"Не удалось скопировать"}
+ uk:{h1:["Віш","ліст"],fItems:"Позицій",fSize:"Розмір",fDel:"Доставка",days:"1–3 дні",size:"Розмір",go:"Обрати",note:"Ціни актуальні на 20.12.2026"},
+ en:{h1:["Wish","list"],fItems:"Items",fSize:"Size",fDel:"Delivery",days:"1–3 days",size:"Size",go:"Choose",note:"Prices as of 20.12.2026"},
+ ru:{h1:["Виш","лист"],fItems:"Позиций",fSize:"Размер",fDel:"Доставка",days:"1–3 дня",size:"Размер",go:"Выбрать",note:"Цены актуальны на 20.12.2026"}
 };
-
 const I=[
- {id:"jersey",shop:"Joom",p:336,img:"https://img.joomcdn.net/67f41463f2016ffd18f661181be144a059e70aba_original.jpeg",
-  url:"https://www.joom.com/uk/products/6af6b4044e30b901cdfab00a",
-  n:{uk:"Ігрова форма NAVI 2026 Pro Kit (CS2)",en:"NAVI 2026 Pro Kit jersey (CS2)",ru:"Игровая форма NAVI 2026 Pro Kit (CS2)"},
-  d:{uk:"Орієнтовно 1–7 січня",en:"Around January 1–7",ru:"Ориентировочно 1–7 января"},
-  c:{uk:"80 ₴ за замовлення",en:"₴80 per order",ru:"80 ₴ за заказ"},
-  x:{uk:"Репліка, V-виріз, можна додати свій нікнейм. Ціна від 336 ₴ залежить від розміру",en:"Replica, V-neck, custom nickname available. From ₴336 depending on size",ru:"Реплика, V-вырез, можно добавить свой никнейм. Цена от 336 ₴ зависит от размера"}},
- {id:"sleeve",shop:"NAVI Shop",p:950,img:"https://shop.navi.gg/files/resized/products/11.1200x1200.png",
+ {shop:"NAVI Shop",p:950,size:"M (S/M)",img:"https://shop.navi.gg/files/resized/products/11.1200x1200.png",
   url:"https://shop.navi.gg/ua/product/navi-2026-pro-kit-sleeves-colors-back",
-  n:{uk:"Ігровий рукав NAVI 2026 (Colors Back)",en:"NAVI 2026 gaming sleeve (Colors Back)",ru:"Игровой рукав NAVI 2026 (Colors Back)"},
-  d:{uk:"Нова Пошта 3–4 робочі дні; відправка в пн, ср, пт. Замовлення 21.12 → орієнтовно 24–25.12",en:"Nova Poshta 3–4 working days; ships Mon, Wed, Fri. Ordered 21.12 → around 24–25.12",ru:"Новая Почта 3–4 рабочих дня; отправка в пн, ср, пт. Заказ 21.12 → ориентировочно 24–25.12"},
-  c:{uk:"Розраховується при оформленні",en:"Calculated at checkout",ru:"Рассчитывается при оформлении"},
-  x:{uk:"Розміри S/M та L/XL",en:"Sizes S/M and L/XL",ru:"Размеры S/M и L/XL"}},
- {id:"lamp",shop:"ToffyShop",p:802,img:"https://toffy-shop.com.ua/image/catalog/newcatalog/7779086717-nochnik-vinyl-waves.jpg",
+  n:{uk:"Ігровий рукав NAVI 2026",en:"NAVI 2026 gaming sleeve",ru:"Игровой рукав NAVI 2026"}},
+ {shop:"ToffyShop",p:802,img:"https://toffy-shop.com.ua/image/catalog/newcatalog/7779086717-nochnik-vinyl-waves.jpg",
   url:"https://toffy-shop.com.ua/nichnik-vinyl-waves-player-led-z-efektom-hvil-lampa-z-bluetooth-kolonkoju-retro-svitilnik",
-  n:{uk:"Нічник Vinyl Waves Player з Bluetooth-колонкою",en:"Vinyl Waves Player night light + Bluetooth speaker",ru:"Ночник Vinyl Waves Player с Bluetooth-колонкой"},
-  d:{uk:"1–3 дні; замовлення до 12:00 відправляють того ж дня. Замовлення 21.12 → орієнтовно 22–24.12",en:"1–3 days; orders before 12:00 ship the same day. Ordered 21.12 → around 22–24.12",ru:"1–3 дня; заказ до 12:00 отправляют в тот же день. Заказ 21.12 → ориентировочно 22–24.12"},
-  c:{uk:"НП відділення / поштомат 80 ₴, кур'єр 115 ₴, Укрпошта 60 ₴",en:"Nova Poshta branch / locker ₴80, courier ₴115, Ukrposhta ₴60",ru:"НП отделение / почтомат 80 ₴, курьер 115 ₴, Укрпочта 60 ₴"},
-  x:{uk:"В наявності. Хвилі на стелі, білий шум, годинник. Можна оплатити при отриманні",en:"In stock. Wave light on the ceiling, white noise, clock. Cash on delivery available",ru:"В наличии. Волны на потолке, белый шум, часы. Можно оплатить при получении"}},
- {id:"keys",shop:"TechGleam",p:1099,img:"https://techgleam.com.ua/content/images/39/800x800l80bc20/kastomn-pbt-keykapi-makima-125-sht.-chainsaw-man-dizayn-dlja-mexanchnix-magntnix-klavatur-purple-27699399321387.webp",
+  n:{uk:"Нічник Vinyl Waves з Bluetooth-колонкою",en:"Vinyl Waves night light with Bluetooth speaker",ru:"Ночник Vinyl Waves с Bluetooth-колонкой"}},
+ {shop:"TechGleam",p:1099,img:"https://techgleam.com.ua/content/images/39/800x800l80bc20/kastomn-pbt-keykapi-makima-125-sht.-chainsaw-man-dizayn-dlja-mexanchnix-magntnix-klavatur-purple-27699399321387.webp",
   url:"https://techgleam.com.ua/ru/kastomni-pbt-keikapy-makima-125-sht.-chainsaw-man-dyzain-dlia-mekhanichnykh-i-mahnitnykh-klaviatur-purple/",
-  n:{uk:"PBT кейкапи Makima, 125 шт. (Chainsaw Man)",en:"Makima PBT keycaps, 125 pcs (Chainsaw Man)",ru:"PBT кейкапы Makima, 125 шт. (Chainsaw Man)"},
-  d:{uk:"Нова Пошта; замовлення до 18:00 відправляють того ж дня",en:"Nova Poshta; orders before 18:00 ship the same day",ru:"Новая Почта; заказ до 18:00 отправляют в тот же день"},
-  c:{uk:"НП відділення від 80 ₴, поштомат від 90 ₴, кур'єр від 130 ₴",en:"Nova Poshta branch from ₴80, locker from ₴90, courier from ₴130",ru:"НП отделение от 80 ₴, почтомат от 90 ₴, курьер от 130 ₴"},
-  x:{uk:"В наявності. Фіолетові, MX-сумісні. Тільки кейкапи",en:"In stock. Purple, MX-compatible. Keycaps only",ru:"В наличии. Фиолетовые, MX-совместимые. Только кейкапы"}}
+  n:{uk:"Кейкапи Makima, 125 шт.",en:"Makima keycaps, 125 pcs",ru:"Кейкапы Makima, 125 шт."}}
 ];
-
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uah=n=>n.toLocaleString("uk-UA").replace(/\s/g," ")+" ₴";
-const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-const link='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
-const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+const icTruck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>';
+const icSize='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v8H4zM8 8v3M12 8v4M16 8v3"/></svg>';
+const icArr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const $=id=>document.getElementById(id);
 
-let lang="uk",sort="def";
+let lang="uk";
 let saved=null;try{saved=localStorage.getItem("wl-lang")}catch(e){}
 if(T[saved])lang=saved;else{const n=(navigator.language||"").slice(0,2);if(T[n])lang=n}
 
-const $=id=>document.getElementById(id);
+let io=null;
+function reveal(){
+ const cards=[...document.querySelectorAll(".card:not(.in)")];
+ if(!("IntersectionObserver" in window)){cards.forEach(c=>c.classList.add("in"));return}
+ io&&io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ cards.forEach((c,k)=>{c.style.transitionDelay=(k%3)*110+"ms";io.observe(c)});
+}
 
-function render(anim){
+function render(first){
  const t=T[lang];
  document.documentElement.lang=lang;
  document.title=t.h1.join("");
- $("h1").innerHTML=esc(t.h1[0])+"<span>"+esc(t.h1[1])+"</span>";
+ $("h1").innerHTML=esc(t.h1[0])+"<em>"+esc(t.h1[1])+"</em>";
  document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(typeof v==="string")e.textContent=v});
- const bs=[...document.querySelectorAll(".langs button")];
- bs.forEach((b,i)=>{const on=b.dataset.l===lang;b.setAttribute("aria-pressed",on);if(on)$("pill").style.transform=`translateX(${i*56}px)`});
- document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===sort));
- const ps=I.map(i=>i.p);$("cnt").textContent=I.length;$("min").textContent=uah(Math.min(...ps));$("max").textContent=uah(Math.max(...ps));
- let list=I.slice();
- if(sort==="asc")list.sort((a,b)=>a.p-b.p);
- if(sort==="desc")list.sort((a,b)=>b.p-a.p);
- $("grid").innerHTML=list.map((i,k)=>`<article class="card" style="animation-delay:${anim?k*90:0}ms${anim?"":";animation-duration:0s"}">
-  <a class="pic" href="${esc(i.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="tag">${esc(i.shop)}</span></a>
+ [...document.querySelectorAll(".langs button")].forEach((b,i)=>{const on=b.dataset.l===lang;b.setAttribute("aria-pressed",on);if(on)$("pill").style.transform=`translateX(${i*50}px)`});
+ $("cnt").textContent=I.length;
+ $("grid").innerHTML=I.map((i,k)=>`<article class="card${first?"":" in"}">
+  <a class="pic" href="${esc(i.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">${k+1}</span></a>
   <div class="body">
-   <h3>${esc(i.n[lang])}</h3>
-   <div class="price">${esc(uah(i.p))}<small>${esc(t.ship)}</small></div>
-   <dl class="info">
-    <div class="date"><dt>${esc(t.date)}</dt><dd>${esc(i.d[lang])}</dd></div>
-    <div><dt>${esc(t.cost)}</dt><dd>${esc(i.c[lang])}</dd></div>
-    <div><dt>${esc(t.note)}</dt><dd>${esc(i.x[lang])}</dd></div>
-   </dl>
-   <div class="acts">
-    <a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(t.go)} ${arrow}</a>
-    <button class="btn copy" data-u="${esc(i.url)}" aria-label="${esc(t.copy)}" title="${esc(t.copy)}">${link}</button>
-   </div>
+   <div><div class="shop">${esc(i.shop)}</div><h2>${esc(i.n[lang])}</h2></div>
+   <div class="row"><span class="pill2">${icTruck}${esc(t.days)}</span>${i.size?`<span class="pill2">${icSize}${esc(t.size)} ${esc(i.size)}</span>`:""}</div>
+   <div class="foot"><div class="price">${esc(uah(i.p))}</div><a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(t.go)}<span class="ar">${icArr}</span></a></div>
   </div></article>`).join("");
+ if(first)reveal();
 }
 document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.parentNode.classList.contains("pic")){t.parentNode.classList.add("fail");t.style.display="none"}},true);
-
-let tm;
-function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("on"),2200)}
-
 document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.l===lang)return;lang=b.dataset.l;try{localStorage.setItem("wl-lang",lang)}catch(_){}render(false)});
-document.querySelector(".bar").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.dataset.s===sort)return;sort=b.dataset.s;render(true)});
-$("grid").addEventListener("click",async e=>{
- const b=e.target.closest(".copy");if(!b)return;
- try{await navigator.clipboard.writeText(b.dataset.u);b.classList.add("done");b.innerHTML=check;toast(T[lang].copied);setTimeout(()=>{b.classList.remove("done");b.innerHTML=link},1600)}
- catch(_){toast(T[lang].fail)}
-});
 render(true);
 }
 </script>
