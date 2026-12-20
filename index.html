@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вішліст</title>
+<meta name="description" content="Вішліст: ціни, магазини та доставка.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b3cff'/%3E%3Cpath d='M14 28h36v24H14zM10 20h44v8H10zM32 20v32' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --blue:#1b3cff;--pink:#ff4f9a;--lime:#c8ff3d;
+ --bg:#1b3cff;--ink:#fff;--card:#fff;--cink:#0d1033;--mute:#5b6185;--line:#e6e8f5;--soft:#f1f3ff;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#070b26;--card:#111845;--cink:#eef0ff;--mute:#9aa2d6;--line:#232b66;--soft:#19215a}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* background blobs */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:float 18s ease-in-out infinite alternate}
+.glow i:nth-child(1){width:46vmax;height:46vmax;background:var(--pink);top:-18vmax;right:-14vmax}
+.glow i:nth-child(2){width:38vmax;height:38vmax;background:#00d1ff;bottom:-16vmax;left:-12vmax;animation-delay:-6s;opacity:.4}
+@keyframes float{to{transform:translate(-6vmax,5vmax) scale(1.08)}}
+
+header,main,footer{position:relative;z-index:1}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.02em}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--lime);color:#0d1033;font-size:18px}
+.langs{position:relative;display:flex;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:4px}
+.langs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:56px;border-radius:999px;background:#fff;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.langs button{position:relative;z-index:1;border:0;background:none;color:#fff;width:56px;height:40px;border-radius:999px;font-weight:800;font-size:14px;transition:color .25s}
+.langs button[aria-pressed=true]{color:#0d1033}
+
+.hero{padding:26px 0 30px}
+.hero h1{margin:0;font-weight:900;font-size:clamp(48px,11vw,112px);line-height:.92;letter-spacing:-.045em}
+.hero h1 span{display:inline-block;background:var(--lime);color:#0d1033;padding:0 .14em;border-radius:.16em;transform:rotate(-2deg)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta div{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:10px 14px;font-weight:600;font-size:14px}
+.meta strong{font-weight:900}
+
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 18px}
+.chip{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;height:44px;padding:0 18px;font-weight:700;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip:hover{border-color:#fff}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed=true]{background:#fff;color:#0d1033;border-color:#fff}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:18px;padding-bottom:56px}
+.card{background:var(--card);color:var(--cink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;
+ opacity:0;transform:translateY(24px);animation:in .6s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@keyframes in{to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -18px rgba(0,0,0,.45)}
+.pic{position:relative;aspect-ratio:1/1;background:var(--soft);overflow:hidden;display:block}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .pic img{transform:scale(1.07)}
+.pic.fail::after{content:"🎁";position:absolute;inset:0;display:grid;place-items:center;font-size:64px}
+.tag{position:absolute;left:12px;top:12px;background:rgba(13,16,51,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card h3{margin:0;font-size:17px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.price{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.price small{font-size:13px;color:var(--mute);font-weight:600;letter-spacing:0;margin-left:4px}
+.info{display:grid;gap:8px;font-size:14px;margin:0}
+.info div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.info dt{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:2px}
+.info dd{margin:0;font-weight:500}
+.info .date dd{font-weight:800}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-top:auto}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:16px;font-weight:800;text-decoration:none;border:0;
+ background:var(--blue);color:#fff;transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .25s,background .25s}
+.btn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px var(--blue)}
+.btn:hover::before{left:130%}
+.btn:active{transform:scale(.96)}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translate(3px,-3px)}
+.copy{background:var(--soft);color:var(--cink);padding:0}
+.copy:hover{box-shadow:none;background:var(--line)}
+.copy:hover svg{transform:none}
+.copy.done{background:var(--lime);color:#0d1033}
+.copy.done svg{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.35)}}
+@media (prefers-color-scheme:dark){.btn{background:var(--lime);color:#0d1033}.btn:hover{box-shadow:0 12px 24px -10px var(--lime)}.copy{background:var(--soft);color:var(--cink)}}
+
+footer{padding:0 0 40px;font-size:13px;opacity:.75}
+
+.toast{position:fixed;z-index:5;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 40px));opacity:0;background:#0d1033;color:#fff;font-weight:700;padding:13px 18px;border-radius:14px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+
+<header class="wrap">
+ <div class="top">
+  <div class="logo"><b>✦</b>wishlist</div>
+  <div class="langs" role="group" aria-label="Language">
+   <span class="pill" id="pill"></span>
+   <button data-l="uk" aria-pressed="true">UA</button>
+   <button data-l="en" aria-pressed="false">EN</button>
+   <button data-l="ru" aria-pressed="false">RU</button>
+  </div>
+ </div>
+ <div class="hero">
+  <h1 id="h1">Віш<span>ліст</span></h1>
+  <div class="meta">
+   <div><strong id="cnt">4</strong> <span data-t="items">речі</span></div>
+   <div><span data-t="from">від</span> <strong id="min">–</strong> <span data-t="to">до</span> <strong id="max">–</strong></div>
+   <div data-t="checked">Ціни та доставка перевірені 20.12.2026</div>
+  </div>
+ </div>
+ <div class="bar" role="group">
+  <button class="chip" data-s="def" aria-pressed="true" data-t="sDef">Усі</button>
+  <button class="chip" data-s="asc" aria-pressed="false" data-t="sAsc">Дешевші ↑</button>
+  <button class="chip" data-s="desc" aria-pressed="false" data-t="sDesc">Дорожчі ↓</button>
+ </div>
+</header>
+
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<footer class="wrap" data-t="foot">Ціни та терміни можуть змінитись — перевіряй на сайті магазину.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T={
+ uk:{h1:["Віш","ліст"],items:"речі",from:"від",to:"до",checked:"Ціни та доставка перевірені 20.12.2026",sDef:"Усі",sAsc:"Дешевші ↑",sDesc:"Дорожчі ↓",foot:"Ціни та терміни можуть змінитись — перевіряй на сайті магазину.",date:"Доставка",cost:"Вартість доставки",note:"Деталі",go:"Купити",ship:"+ доставка",copy:"Скопіювати посилання",copied:"Посилання скопійовано",fail:"Не вдалося скопіювати"},
+ en:{h1:["Wish","list"],items:"items",from:"from",to:"to",checked:"Prices and delivery checked 20.12.2026",sDef:"All",sAsc:"Cheapest ↑",sDesc:"Priciest ↓",foot:"Prices and delivery times may change — check the store page.",date:"Delivery",cost:"Shipping cost",note:"Details",go:"Buy",ship:"+ shipping",copy:"Copy link",copied:"Link copied",fail:"Couldn't copy"},
+ ru:{h1:["Виш","лист"],items:"вещи",from:"от",to:"до",checked:"Цены и доставка проверены 20.12.2026",sDef:"Все",sAsc:"Дешевле ↑",sDesc:"Дороже ↓",foot:"Цены и сроки могут измениться — проверяй на сайте магазина.",date:"Доставка",cost:"Стоимость доставки",note:"Детали",go:"Купить",ship:"+ доставка",copy:"Скопировать ссылку",copied:"Ссылка скопирована",fail:"Не удалось скопировать"}
+};
+
+const I=[
+ {id:"tee",shop:"Prom.ua",p:805,img:"https://images.prom.ua/3055347995_w700_h500_futbolka-navi-chernaya.jpg",
+  url:"https://prom.ua/ua/p1504174233-futbolka-navi-chernaya.html",
+  n:{uk:"Футболка NAVI чорна",en:"NAVI black T-shirt",ru:"Футболка NAVI чёрная"},
+  d:{uk:"Готова до відправки, Нова Пошта / Укрпошта по Україні. Точну дату Prom покаже після вибору міста",en:"Ready to ship, Nova Poshta / Ukrposhta within Ukraine. Prom shows the exact date once you pick a city",ru:"Готова к отправке, Новая Почта / Укрпочта по Украине. Точную дату Prom покажет после выбора города"},
+  c:{uk:"За тарифом перевізника",en:"Carrier rates",ru:"По тарифу перевозчика"},
+  x:{uk:"Продавець «Акацукі». 100% бавовна, принт A4. Розміри XS–XXL",en:"Seller “Akatsuki”. 100% cotton, A4 print. Sizes XS–XXL",ru:"Продавец «Акацуки». 100% хлопок, принт A4. Размеры XS–XXL"}},
+ {id:"sleeve",shop:"NAVI Shop",p:950,img:"https://shop.navi.gg/files/resized/products/11.1200x1200.png",
+  url:"https://shop.navi.gg/ua/product/navi-2026-pro-kit-sleeves-colors-back",
+  n:{uk:"Ігровий рукав NAVI 2026 (Colors Back)",en:"NAVI 2026 gaming sleeve (Colors Back)",ru:"Игровой рукав NAVI 2026 (Colors Back)"},
+  d:{uk:"Нова Пошта 3–4 робочі дні; відправка в пн, ср, пт. Замовлення 21.12 → орієнтовно 24–25.12",en:"Nova Poshta 3–4 working days; ships Mon, Wed, Fri. Ordered 21.12 → around 24–25.12",ru:"Новая Почта 3–4 рабочих дня; отправка в пн, ср, пт. Заказ 21.12 → ориентировочно 24–25.12"},
+  c:{uk:"Розраховується при оформленні",en:"Calculated at checkout",ru:"Рассчитывается при оформлении"},
+  x:{uk:"Розміри S/M та L/XL",en:"Sizes S/M and L/XL",ru:"Размеры S/M и L/XL"}},
+ {id:"lamp",shop:"ToffyShop",p:802,img:"https://toffy-shop.com.ua/image/catalog/newcatalog/7779086717-nochnik-vinyl-waves.jpg",
+  url:"https://toffy-shop.com.ua/nichnik-vinyl-waves-player-led-z-efektom-hvil-lampa-z-bluetooth-kolonkoju-retro-svitilnik",
+  n:{uk:"Нічник Vinyl Waves Player з Bluetooth-колонкою",en:"Vinyl Waves Player night light + Bluetooth speaker",ru:"Ночник Vinyl Waves Player с Bluetooth-колонкой"},
+  d:{uk:"1–3 дні; замовлення до 12:00 відправляють того ж дня. Замовлення 21.12 → орієнтовно 22–24.12",en:"1–3 days; orders before 12:00 ship the same day. Ordered 21.12 → around 22–24.12",ru:"1–3 дня; заказ до 12:00 отправляют в тот же день. Заказ 21.12 → ориентировочно 22–24.12"},
+  c:{uk:"НП відділення / поштомат 80 ₴, кур'єр 115 ₴, Укрпошта 60 ₴",en:"Nova Poshta branch / locker ₴80, courier ₴115, Ukrposhta ₴60",ru:"НП отделение / почтомат 80 ₴, курьер 115 ₴, Укрпочта 60 ₴"},
+  x:{uk:"В наявності. Хвилі на стелі, білий шум, годинник. Можна оплатити при отриманні",en:"In stock. Wave light on the ceiling, white noise, clock. Cash on delivery available",ru:"В наличии. Волны на потолке, белый шум, часы. Можно оплатить при получении"}},
+ {id:"keys",shop:"TechGleam",p:1099,img:"https://techgleam.com.ua/content/images/39/800x800l80bc20/kastomn-pbt-keykapi-makima-125-sht.-chainsaw-man-dizayn-dlja-mexanchnix-magntnix-klavatur-purple-27699399321387.webp",
+  url:"https://techgleam.com.ua/ru/kastomni-pbt-keikapy-makima-125-sht.-chainsaw-man-dyzain-dlia-mekhanichnykh-i-mahnitnykh-klaviatur-purple/",
+  n:{uk:"PBT кейкапи Makima, 125 шт. (Chainsaw Man)",en:"Makima PBT keycaps, 125 pcs (Chainsaw Man)",ru:"PBT кейкапы Makima, 125 шт. (Chainsaw Man)"},
+  d:{uk:"Нова Пошта; замовлення до 18:00 відправляють того ж дня",en:"Nova Poshta; orders before 18:00 ship the same day",ru:"Новая Почта; заказ до 18:00 отправляют в тот же день"},
+  c:{uk:"НП відділення від 80 ₴, поштомат від 90 ₴, кур'єр від 130 ₴",en:"Nova Poshta branch from ₴80, locker from ₴90, courier from ₴130",ru:"НП отделение от 80 ₴, почтомат от 90 ₴, курьер от 130 ₴"},
+  x:{uk:"В наявності. Фіолетові, MX-сумісні. Тільки кейкапи",en:"In stock. Purple, MX-compatible. Keycaps only",ru:"В наличии. Фиолетовые, MX-совместимые. Только кейкапы"}}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uah=n=>n.toLocaleString("uk-UA").replace(/\s/g," ")+" ₴";
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const link='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+
+let lang="uk",sort="def";
+let saved=null;try{saved=localStorage.getItem("wl-lang")}catch(e){}
+if(T[saved])lang=saved;else{const n=(navigator.language||"").slice(0,2);if(T[n])lang=n}
+
+const $=id=>document.getElementById(id);
+
+function render(anim){
+ const t=T[lang];
+ document.documentElement.lang=lang;
+ document.title=t.h1.join("");
+ $("h1").innerHTML=esc(t.h1[0])+"<span>"+esc(t.h1[1])+"</span>";
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(typeof v==="string")e.textContent=v});
+ const bs=[...document.querySelectorAll(".langs button")];
+ bs.forEach((b,i)=>{const on=b.dataset.l===lang;b.setAttribute("aria-pressed",on);if(on)$("pill").style.transform=`translateX(${i*56}px)`});
+ document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===sort));
+ const ps=I.map(i=>i.p);$("cnt").textContent=I.length;$("min").textContent=uah(Math.min(...ps));$("max").textContent=uah(Math.max(...ps));
+ let list=I.slice();
+ if(sort==="asc")list.sort((a,b)=>a.p-b.p);
+ if(sort==="desc")list.sort((a,b)=>b.p-a.p);
+ $("grid").innerHTML=list.map((i,k)=>`<article class="card" style="animation-delay:${anim?k*90:0}ms${anim?"":";animation-duration:0s"}">
+  <a class="pic" href="${esc(i.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="tag">${esc(i.shop)}</span></a>
+  <div class="body">
+   <h3>${esc(i.n[lang])}</h3>
+   <div class="price">${esc(uah(i.p))}<small>${esc(t.ship)}</small></div>
+   <dl class="info">
+    <div class="date"><dt>${esc(t.date)}</dt><dd>${esc(i.d[lang])}</dd></div>
+    <div><dt>${esc(t.cost)}</dt><dd>${esc(i.c[lang])}</dd></div>
+    <div><dt>${esc(t.note)}</dt><dd>${esc(i.x[lang])}</dd></div>
+   </dl>
+   <div class="acts">
+    <a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(t.go)} ${arrow}</a>
+    <button class="btn copy" data-u="${esc(i.url)}" aria-label="${esc(t.copy)}" title="${esc(t.copy)}">${link}</button>
+   </div>
+  </div></article>`).join("");
+}
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.parentNode.classList.contains("pic")){t.parentNode.classList.add("fail");t.style.display="none"}},true);
+
+let tm;
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("on"),2200)}
+
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.l===lang)return;lang=b.dataset.l;try{localStorage.setItem("wl-lang",lang)}catch(_){}render(false)});
+document.querySelector(".bar").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.dataset.s===sort)return;sort=b.dataset.s;render(true)});
+$("grid").addEventListener("click",async e=>{
+ const b=e.target.closest(".copy");if(!b)return;
+ try{await navigator.clipboard.writeText(b.dataset.u);b.classList.add("done");b.innerHTML=check;toast(T[lang].copied);setTimeout(()=>{b.classList.remove("done");b.innerHTML=link},1600)}
+ catch(_){toast(T[lang].fail)}
+});
+render(true);
+}
+</script>
+</body>
+</html>
